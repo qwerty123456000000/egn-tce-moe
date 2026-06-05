@@ -1,0 +1,46 @@
+# Configuration for the Camargo 2021 lower-limb biomechanics dataset.
+#
+# Export each subject's synchronised, time-aligned recording to one CSV file
+# under `dataset.root` (see README and egn_tce_moe.data.loaders for the schema).
+# The native IMU sampling rate of the Camargo dataset is 200 Hz; the pipeline
+# resamples every stream to the unified 100 Hz used throughout the framework.
+
+dataset:
+  name: camargo
+  root: data/camargo        # directory of <subject_id>.csv files
+  fs_in: 200.0              # native sampling rate of the exported CSVs (Hz)
+  fs_out: 100.0             # unified processing rate (Hz)
+  cutoff: 15.0              # Butterworth low-pass cut-off (Hz)
+  order: 4                  # Butterworth filter order
+  window: 200               # window length in samples (2 s at 100 Hz)
+  overlap: 0.5              # fractional overlap between windows
+  val_fraction: 0.2         # fraction of non-test subjects used for validation
+
+model:
+  num_experts: 8
+  top_k: 2
+  expert_kernel: 5
+  expert_dropout: 0.15
+  backbone_c1: 64
+  backbone_k1: 7
+  backbone_c2: 128
+  backbone_k2: 5
+  backbone_dropout: 0.15
+  angle_min: 0.0            # anatomical lower bound (degrees)
+  angle_max: 140.0          # anatomical upper bound (degrees)
+  max_velocity_deg_s: 600.0 # angular-velocity limit (degrees/second)
+  sampling_rate: 100.0
+  smoothing: 0.20           # exponential-smoothing factor alpha
+
+train:
+  lr: 0.001
+  weight_decay: 0.0001
+  batch_size: 64
+  max_epochs: 200
+  patience: 15
+  lambda_balance: 0.05
+  lambda_smooth: 0.01
+  grad_clip: 5.0
+  num_workers: 0
+  device: cuda              # set to "cpu" when no GPU is available
+  seed: 42

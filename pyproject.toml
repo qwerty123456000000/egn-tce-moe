@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "egn-tce-moe"
+version = "1.0.0"
+description = "Extension Gating Mixture-of-Experts with biomechanically constrained temporal convolutional experts for knee joint angle prediction"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+keywords = [
+    "knee joint angle prediction",
+    "gait analysis",
+    "mixture of experts",
+    "extension theory",
+    "temporal convolutional network",
+    "wearable sensors",
+    "biomechanically constrained learning",
+]
+dependencies = [
+    "torch>=2.0",
+    "numpy>=1.23",
+    "scipy>=1.9",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
